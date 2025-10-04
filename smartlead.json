@@ -1,0 +1,92 @@
+{
+  "name": "Smartlead Email Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "upload-leads",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://server.smartlead.ai/api/v1/campaigns/2519920/leads",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {},
+        "bodyParametersJson": "={{ {\"leads\": $json[\"leads\"]} }}",
+        "headerParametersJson": "={{ [{\"name\":\"Authorization\",\"value\":\"Bearer 97803594-39c9-46a6-8ba6-78e8ee482e0c_axaeptb\"},{\"name\":\"Content-Type\",\"value\":\"application/json\"}] }}"
+      },
+      "name": "Upload Leads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 2,
+      "position": [550, 300]
+    },
+    {
+      "parameters": {
+        "waitTime": 60
+      },
+      "name": "Wait 1min",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [750, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://server.smartlead.ai/api/v1/campaigns/2519920/start",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {},
+        "bodyParametersJson": "{}",
+        "headerParametersJson": "={{ [{\"name\":\"Authorization\",\"value\":\"Bearer 97803594-39c9-46a6-8ba6-78e8ee482e0c_axaeptb\"},{\"name\":\"Content-Type\",\"value\":\"application/json\"}] }}"
+      },
+      "name": "Start Campaign",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 2,
+      "position": [950, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{$json[\"statusCode\"]}}",
+              "operation": "notEqual",
+              "value2": 200
+            }
+          ]
+        }
+      },
+      "name": "If Error",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1150, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "your-email@example.com",
+        "toEmail": "your-email@example.com",
+        "subject": "Smartlead Error Notification",
+        "text": "={{$json[\"body\"]}}"
+      },
+      "name": "Send Error Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [1350, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": { "main": [[{"node":"Upload Leads","type":"main","index":0}]] },
+    "Upload Leads": { "main": [[{"node":"Wait 1min","type":"main","index":0}]] },
+    "Wait 1min": { "main": [[{"node":"Start Campaign","type":"main","index":0}]] },
+    "Start Campaign": { "main": [[{"node":"If Error","type":"main","index":0}]] },
+    "If Error": {
+      "main": [[{"node":"Send Error Email","type":"main","index":0}]],
+      "alternative": []
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "name": "Cold Email Sequence",
+  "nodes": [
+    {
+      "parameters": {
+        "filePath": "D:/Learning_Module/Cold Email/leads_final.csv",
+        "options": {}
+      },
+      "name": "Read Leads",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "your_email@example.com",
+        "toEmail": "={{$json[\"Email\"]}}",
+        "subject": "={{$json[\"Step1_Subject\"]}}",
+        "text": "={{$json[\"Step1_Body\"]}}",
+        "options": {}
+      },
+      "name": "Send Step1 Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [550, 100]
+    },
+    {
+      "parameters": {
+        "delay": 172800
+      },
+      "name": "Delay Step2",
+      "type": "n8n-nodes-base.delay",
+      "typeVersion": 1,
+      "position": [750, 100]
+    },
+    {
+      "parameters": {
+        "fromEmail": "your_email@example.com",
+        "toEmail": "={{$json[\"Email\"]}}",
+        "subject": "={{$json[\"Step2_Subject\"]}}",
+        "text": "={{$json[\"Step2_Body\"]}}",
+        "options": {}
+      },
+      "name": "Send Step2 Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [950, 100]
+    },
+    {
+      "parameters": {
+        "delay": 259200
+      },
+      "name": "Delay Step3",
+      "type": "n8n-nodes-base.delay",
+      "typeVersion": 1,
+      "position": [1150, 100]
+    },
+    {
+      "parameters": {
+        "fromEmail": "your_email@example.com",
+        "toEmail": "={{$json[\"Email\"]}}",
+        "subject": "={{$json[\"Step3_Subject\"]}}",
+        "text": "={{$json[\"Step3_Body\"]}}",
+        "options": {}
+      },
+      "name": "Send Step3 Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [1350, 100]
+    },
+    {
+      "parameters": {
+        "delay": 345600
+      },
+      "name": "Delay Step4",
+      "type": "n8n-nodes-base.delay",
+      "typeVersion": 1,
+      "position": [1550, 100]
+    },
+    {
+      "parameters": {
+        "fromEmail": "your_email@example.com",
+        "toEmail": "={{$json[\"Email\"]}}",
+        "subject": "={{$json[\"Step4_Subject\"]}}",
+        "text": "={{$json[\"Step4_Body\"]}}",
+        "options": {}
+      },
+      "name": "Send Step4 Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [1750, 100]
+    }
+  ],
+  "connections": {
+    "Read Leads": {
+      "main": [
+        [
+          {
+            "node": "Send Step1 Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Step1 Email": {
+      "main": [
+        [
+          {
+            "node": "Delay Step2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delay Step2": {
+      "main": [
+        [
+          {
+            "node": "Send Step2 Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Step2 Email": {
+      "main": [
+        [
+          {
+            "node": "Delay Step3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delay Step3": {
+      "main": [
+        [
+          {
+            "node": "Send Step3 Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Step3 Email": {
+      "main": [
+        [
+          {
+            "node": "Delay Step4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delay Step4": {
+      "main": [
+        [
+          {
+            "node": "Send Step4 Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

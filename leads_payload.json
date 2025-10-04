@@ -1,0 +1,53 @@
+{
+    "leads": [
+        {
+            "email": "raj@bartoncare.com.au",
+            "first_name": "Raj",
+            "last_name": "Kurup",
+            "company_name": "Barton Care Pty Ltd",
+            "campaign_id": 2519920
+        },
+        {
+            "email": "kamil@brandsgo.digital",
+            "first_name": "Kamil",
+            "last_name": "Badalov",
+            "company_name": "BGD - BrandsGoDigital",
+            "campaign_id": 2519920
+        },
+        {
+            "email": "aazam@itfinanceservices.co.uk",
+            "first_name": "Amir",
+            "last_name": "Azam",
+            "company_name": "IT Finance Services",
+            "campaign_id": 2519920
+        },
+        {
+            "email": "mehmet.acikgoz@openfintech.co.uk",
+            "first_name": "Mehmet",
+            "last_name": "Aikgz",
+            "company_name": "Openfintech Finance and IT Consulting Services Ltd. London, UK",
+            "campaign_id": 2519920
+        },
+        {
+            "email": "jocelync@theitseals.com",
+            "first_name": "Jocelyn",
+            "last_name": "Colaco",
+            "company_name": "IT Seals India Private Limited",
+            "campaign_id": 2519920
+        },
+        {
+            "email": "damien.adant@it-finance.com",
+            "first_name": "Damien",
+            "last_name": "Adant",
+            "company_name": "IT-Finance",
+            "campaign_id": 2519920
+        },
+        {
+            "email": "salter@advantagetechservices.com",
+            "first_name": "Steven",
+            "last_name": "Alter",
+            "company_name": "Advantage Tech Services",
+            "campaign_id": 2519920
+        }
+    ]
+}
